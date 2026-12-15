@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Run 3</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      color: #fff;
+      font-family: sans-serif;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #flash-container {
+      width: 100vw;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="flash-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@ruffle-rs/ruffle"></script>
+  <script>
+    const SWF_URL = "https://raw.githubusercontent.com/BinBashBanana/gstore/master/run3.swf";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const ruffle = window.RufflePlayer.newest();
+        const player = ruffle.createPlayer();
+        player.style.width = "100%";
+        player.style.height = "100%";
+        player.style.display = "block";
+        document.getElementById("flash-container").appendChild(player);
+
+        player.load({
+          url: SWF_URL,
+          wmode: "direct",
+          autoplay: "on",
+          unmuteOverlay: "hidden",
+          allowScriptAccess: true
+        }).catch(err => {
+          document.body.innerHTML = `<p style="padding:20px">Load Error: ${err}</p>`;
+        });
+      } catch (e) {
+        document.body.innerHTML = `<p style="padding:20px">Ruffle Blocked: ${e.message}</p>`;
+      }
+    });
+  </script>
+
+</body>
+</html>
